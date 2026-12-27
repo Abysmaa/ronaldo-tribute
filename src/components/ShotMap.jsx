@@ -24,7 +24,7 @@ function mulberry32(seed) {
 }
 
 function makeShots() {
-  const rnd = mulberry32(10);
+  const rnd = mulberry32(7);
   const shots = [];
   for (let i = 0; i < 60; i++) {
     const inside = rnd() < 0.7;

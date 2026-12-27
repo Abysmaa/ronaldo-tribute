@@ -22,7 +22,7 @@ export default function Loader({ onDone }) {
     };
 
     const tl = gsap.timeline({ onComplete: onDone });
-    tl.to(counter, { v: 10, duration: 0.3, ease: 'power1.in', onUpdate: draw })
+    tl.to(counter, { v: 7, duration: 0.3, ease: 'power1.in', onUpdate: draw })
       .to({}, { duration: 0.12 })
       .to(counter, { v: 100, duration: 0.4, ease: 'power2.out', onUpdate: draw });
 
@@ -83,7 +83,7 @@ export default function Loader({ onDone }) {
               strokeLinecap="round"
             />
           </svg>
-          <span className="display absolute text-4xl text-accent-2">10</span>
+          <span className="display absolute text-4xl text-accent-2">7</span>
         </div>
         <p className="mt-4 font-mono text-xs uppercase tracking-[0.25em] text-muted">
           Kick-off <span className="text-accent">{value}%</span>

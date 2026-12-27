@@ -1,6 +1,5 @@
 import { photo } from '../data/photos';
 import PitchPattern from './PitchPattern';
-import Signature from './Signature';
 import Sources from './Sources';
 
 export default function Closing() {
@@ -18,7 +17,6 @@ export default function Closing() {
               decoding="async"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover grayscale"
             />
-            {/* strong grana/blau tint so white text stays readable on any photo */}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-grana/90 via-grana/85 to-blau/90" aria-hidden="true" />
           </>
         ) : (
@@ -26,13 +24,15 @@ export default function Closing() {
         )}
         <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-8">
           <p className="label">Full time</p>
-          <h2 id="closing-title" className="display mt-4 text-[22vw] text-fg sm:text-[12rem]">
-            Gracias<span className="text-gold">,</span> <span className="text-gold">10</span>
+          <h2 id="closing-title" className="display mt-4 text-[19vw] text-fg sm:text-[11rem]">
+            Obrigado<span className="text-gold">,</span> <span className="text-gold">7</span>
           </h2>
           <p className="body-text mx-auto mt-6">
-            For the dribbles, the free kicks, and two decades of making football look easy. A small tribute made by a fan.
+            For the headers, the knuckleball free kicks, and over two decades of relentless ambition. A small tribute made by a fan.
           </p>
-          <Signature className="mx-auto mt-10 block h-auto w-[min(26rem,78vw)] text-paper" />
+          <p className="display mt-10 text-6xl tracking-[0.18em] text-gold sm:text-7xl" aria-hidden="true">
+            CR7
+          </p>
         </div>
       </section>
 

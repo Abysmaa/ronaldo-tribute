@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { leagueSeasons, clubTotals, international, notShown, STATS_AS_OF } from '../data/messi';
+import { leagueSeasons, clubTotals, international, notShown, STATS_AS_OF } from '../data/ronaldo';
 import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const MAX = Math.max(...leagueSeasons.map((s) => s.goals));
 const CLUB_STYLE = {
-  Barcelona: 'bg-blau',
-  'Paris Saint-Germain': 'bg-blau-2',
-  'Inter Miami': 'bg-blau-3',
+  'Sporting CP': 'bg-celeste',
+  'Manchester United': 'bg-grana',
+  'Real Madrid': 'bg-blau',
+  Juventus: 'bg-blau-2',
+  'Al-Nassr': 'bg-gold',
 };
 
 function describe(s) {
@@ -39,7 +41,7 @@ function Counter({ value }) {
 }
 
 export default function CareerTelemetry() {
-  const [active, setActive] = useState(7); // 2011–12
+  const [active, setActive] = useState(12); // 2014–15 (48 La Liga goals)
   const [showTable, setShowTable] = useState(false);
   const root = useRef(null);
   const bars = useRef([]);
@@ -84,8 +86,8 @@ export default function CareerTelemetry() {
           Goals, season <span className="text-accent">by season</span>
         </h2>
         <p className="body-text mt-4">
-          League goals per season for Barcelona, Paris Saint-Germain and Inter Miami. Each number is matched in at least
-          two sources. Stats as of {STATS_AS_OF}.
+          League goals per season for Sporting CP, Manchester United, Real Madrid, Juventus and Al-Nassr. Stats as of{' '}
+          {STATS_AS_OF}.
         </p>
 
         {/* readout */}
@@ -126,7 +128,7 @@ export default function CareerTelemetry() {
               {leagueSeasons.map((x, i) => {
                 const first = i === 0;
                 const last = i === leagueSeasons.length - 1;
-                const mid = x.season === '2012–13' || x.season === '2021–22';
+                const mid = x.season === '2009–10' || x.season === '2018–19';
                 return (
                   <span key={x.season} className="relative h-4 min-w-0 flex-1">
                     {(first || last || mid) && (

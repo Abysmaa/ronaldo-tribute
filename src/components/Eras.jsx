@@ -22,7 +22,7 @@ function Panel({ e, i }) {
   const has = Boolean(photo(e.slot));
   return (
     <li className={`era-panel ${TONES[e.tone]} bg-surface text-fg`} aria-labelledby={`era-${i}`}>
-      {e.argentina && <span className="absolute inset-x-0 top-0 z-10 h-2 bg-celeste sm:top-14 motion-reduce:sm:top-0" aria-hidden="true" />}
+      {e.portugal && <span className="absolute inset-x-0 top-0 z-10 h-2 bg-celeste sm:top-14 motion-reduce:sm:top-0" aria-hidden="true" />}
       <div className="era-photo">
         {has ? (
           <Photo slot={e.slot} className="era-img absolute inset-0 block" />
@@ -39,7 +39,7 @@ function Panel({ e, i }) {
           <span>
             {num(i)} / {String(ERAS.length).padStart(2, '0')}
           </span>
-          {e.argentina && <span className="bg-celeste px-2 py-0.5 text-ink">Argentina</span>}
+          {e.portugal && <span className="bg-celeste px-2 py-0.5 text-paper">Portugal</span>}
           {e.playful && <span className="rotate-3 bg-gold px-2 py-0.5 text-ink">Fan meme</span>}
         </p>
         <p className="era-tag mt-3 font-mono text-sm uppercase tracking-[0.14em] text-accent sm:text-base">{e.era}</p>
@@ -109,14 +109,14 @@ export default function Eras() {
     <>
       <p className="label">05 // Fan-named eras</p>
       <h2 className="display mt-3 text-[18vw] leading-[0.85] text-fg sm:text-[min(9vw,20svh)]">
-        Messi <span className="text-grana">Eras</span>
+        Ronaldo <span className="text-grana">Eras</span>
       </h2>
-      <p className="body-text mt-5">Ten nicknames from the fans, said with love. One checked fact each.</p>
+      <p className="body-text mt-5">Ten defining chapters from Madeira to 900+ career goals.</p>
     </>
   );
 
   return (
-    <section ref={root} id="eras" aria-label="Messi Eras, fan-named eras" className="relative scroll-mt-16 overflow-hidden bg-surface">
+    <section ref={root} id="eras" aria-label="Ronaldo Eras, ten defining chapters" className="relative scroll-mt-16 overflow-hidden bg-surface">
       {/* Phones: heading above the swipe row */}
       <div className="px-4 pt-24 pb-6 sm:hidden">
         {heading}

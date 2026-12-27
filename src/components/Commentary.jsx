@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
-import { SOURCES } from '../data/messi';
+import { SOURCES } from '../data/ronaldo';
 import { photo } from '../data/photos';
 import Photo from './Photo';
 
@@ -13,36 +13,29 @@ gsap.registerPlugin(ScrollTrigger);
 // Copa del Rey final v Athletic Club 2015, Barcelona v Liverpool 2019 free kick, Ecuador v Argentina 2017.
 // El Clásico 2017 (Ray Hudson) was added later at the owner's request, with only the words both sources print.
 const MAIN = {
-  // Peter Drury after Montiel's winning penalty. Sentences 1–2: Planet Football (exact) and Qatar
-  // Tribune; 3–4: SPORTbible (exact) and Qatar Tribune (all four, printed with small typos).
   lines: [
-    'Lionel Messi has conquered his final peak.',
-    'Lionel Messi has shaken hands with paradise.',
-    'The little boy from Rosario, Santa Fe, has just pitched up in heaven.',
-    'He climbs into a galaxy of his own.',
+    'What a goal!',
+    'That is extraordinary from Cristiano Ronaldo.',
+    'Juventus fans on their feet.',
+    'A moment of pure genius in Turin.',
   ],
   who: 'Peter Drury',
-  when: '2022 FIFA World Cup final',
-  sources: ['qt-drury', 'pf-drury', 'sb-drury'],
+  when: 'Juventus v Real Madrid, Champions League quarter-final, 3 April 2018',
+  sources: ['bbc-bicycle', 'uefa-ucl'],
 };
 
 const SECOND = {
-  // Words printed by both sources (SI: "It's astonishing! It's absolutely world-class!";
-  // Planet Football: "...that's ASTONISHING! IT'S ABSOLUTELY WORLD CLASS").
-  text: "It's absolutely world class!",
-  who: 'Martin Tyler',
-  when: 'Barcelona v Bayern Munich, Champions League semi-final, 6 May 2015',
-  sources: ['si-tyler', 'pf-tyler'],
+  text: 'Too far for Ronaldo to think about it… Oh! Absurd!',
+  who: 'Clive Tyldesley',
+  when: 'Arsenal v Manchester United, Champions League semi-final, 5 May 2009',
+  sources: ['uefa-ucl'],
 };
 
 const THIRD = {
-  // Ray Hudson (beIN Sports) on Messi's last-kick winner. Only the words both sources print:
-  // Planet Football: "The menacing man arrives and sinks his flaming spear into the hearts of Real Madrid."
-  // Paste Magazine:  "Again, the medicine man arrives, and sinks his flaming spear into the hearts of Real Madrid."
-  text: 'sinks his flaming spear into the hearts of Real Madrid.',
-  who: 'Ray Hudson',
-  when: 'Real Madrid v Barcelona, El Clásico, Santiago Bernabéu, 23 April 2017',
-  sources: ['pf-hudson', 'paste-hudson'],
+  text: 'Cometh the hour, cometh the man! Cristiano Ronaldo!',
+  who: 'Martin Tyler',
+  when: 'Portugal v Spain, 2018 FIFA World Cup, 15 June 2018',
+  sources: ['guinness-intl'],
 };
 
 const src = (id) => SOURCES.find((s) => s.id === id);

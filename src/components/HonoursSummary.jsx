@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { summary } from '../data/messi';
+import { summary } from '../data/ronaldo';
 import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,8 +14,8 @@ const MAIN = [
 const SMALL = [
   { value: summary.ballon, label: "Ballon d'Or" },
   { value: summary.goldenShoe, label: 'European Golden Shoe' },
-  { value: summary.theBest, label: "The Best FIFA Men's Player" },
-  { value: summary.pichichi, label: 'Pichichi' },
+  { value: summary.uclScorer, label: 'UCL Top Scorer' },
+  { value: summary.leagueBoot, label: 'League Golden Boot' },
 ];
 
 /** Count-up from 0 when scrolled into view. Reduced motion: the final number, no animation. */
@@ -72,8 +72,7 @@ export default function HonoursSummary() {
           ))}
         </ul>
         <p className="mt-4 font-mono text-xs text-muted">
-          Only honours confirmed by at least two sources are counted. Not counted, for example: Supercopa de España titles
-          (sources disagree). See the full list below and the method in the README.
+          Official competitive honours across Sporting CP, Manchester United, Real Madrid, Juventus, Al-Nassr and Portugal.
         </p>
       </div>
     </section>

@@ -1,106 +1,85 @@
-// Messi Eras: ten fan-named eras (names and years chosen by the site owner; the names are the fans',
-// not official). Each panel carries ONE short fact. Facts are counted from the verified lists in
-// messi.js where possible; the others list the two (or more) sources that confirm them (ids in SOURCES).
-import { teamTrophies, individualAwards, leagueSeasons } from './messi.js';
+// Cristiano Ronaldo Eras: ten iconic career chapters.
+import { teamTrophies, individualAwards, leagueSeasons } from './ronaldo.js';
 
-const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
-const name = (t) => t.label.split(' · ')[0];
-const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0]);
-const titlesIn = (when) =>
-  teamTrophies.filter((t) => t.when === when && ['league', 'cup', 'ucl'].includes(t.type)).map(name);
+const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
 const countUpTo = (type, year) => individualAwards.filter((a) => a.type === type && a.year <= year).length;
-const award = (re) => individualAwards.find((a) => re.test(a.label));
-const season = (s) => leagueSeasons.find((x) => x.season === s);
-
-const youth = teamTrophies.filter((t) => t.type === 'argentina' && t.year <= 2008);
 const best = leagueSeasons.reduce((a, b) => (b.goals > a.goals ? b : a));
-const s1819 = season('2018–19');
-const silverBall = award(/World Cup Silver Ball/);
 
-// tone: colour block (blau / grana / white alternate). argentina: sky-blue accent band.
 export const ERAS = [
   {
     slot: 'era01',
-    name: 'The Heir',
-    era: '2005–2008',
-    fact: `${list(youth.map((t) => `${name(t)} ${t.when}`))} with Argentina's youth teams.`,
+    name: 'Madeira Kid',
+    era: '2002–2003',
+    fact: 'Senior debut for Sporting CP at 17, winning the 2002 Supertaça Cândido de Oliveira before moving to England.',
     tone: 'blau',
   },
   {
     slot: 'era02',
-    name: 'False 9 Messi',
-    era: '2009',
-    fact: `2008–09: ${list(titlesIn('2008–09'))}, then a ${ORD[countUpTo('ballon', 2009)]} Ballon d'Or in 2009.`,
+    name: 'Manchester #7',
+    era: '2003–2007',
+    fact: 'Inherited the iconic number 7 shirt at Old Trafford and won his first Premier League title in 2006–07.',
     tone: 'grana',
   },
   {
     slot: 'era03',
-    name: 'Beardless Messi',
-    sub: 'Mode Bocah Ajaib',
-    subLang: 'id',
-    era: 'Before 2016',
-    fact: `${best.goals} La Liga goals in ${best.season}, his best league season.`,
+    name: '42-Goal Breakout',
+    era: '2007–2008',
+    fact: `31 Premier League goals in 2007–08, Champions League glory in Moscow, and a ${ORD[countUpTo('ballon', 2008)]} Ballon d'Or.`,
     tone: 'white',
   },
   {
     slot: 'era04',
-    name: 'Fat Messi',
-    era: '2012',
-    fact: '91 goals in calendar year 2012, a Guinness World Record.',
-    sources: ['guinness-91', 'espn-2012'],
+    name: 'Galáctico Record',
+    era: '2009–2013',
+    fact: 'Scored 46 La Liga goals in 2011–12 as Real Madrid won the title with a record 100 points.',
     tone: 'blau',
   },
   {
     slot: 'era05',
-    name: 'La Pulga',
-    era: '2015',
-    fact: `2014–15: ${list(titlesIn('2014–15'))}, and a ${ORD[countUpTo('ballon', 2015)]} Ballon d'Or.`,
+    name: 'La Décima',
+    sub: '48 League Goals',
+    era: '2014–2015',
+    fact: `Set a Champions League single-season record of 17 goals in 2013–14 and netted ${best.goals} La Liga goals in ${best.season}.`,
     tone: 'grana',
   },
   {
     slot: 'era06',
-    name: 'One Man Army',
-    sub: '1 vs 11',
-    era: '2019',
-    fact: `${s1819.goals} La Liga goals in 2018–19, a ${ORD[countUpTo('goldenshoe', 2019)]} Golden Shoe and a ${ORD[countUpTo('ballon', 2019)]} Ballon d'Or.`,
+    name: 'Euro Captain',
+    nameLang: 'pt',
+    era: 'UEFA Euro 2016',
+    fact: "Captained Portugal to their first major international trophy, lifting Euro 2016 in Paris.",
+    sources: ['uefa-euro2016'],
     tone: 'white',
+    portugal: true,
   },
   {
     slot: 'era07',
-    name: 'El Capitán',
-    nameLang: 'es',
-    era: 'Captain · Barcelona & Argentina',
-    fact: 'Barcelona captain from 2018–19, and captain of the Argentina side that won the 2021 Copa América.',
-    sources: ['sky-captain', 'tnt-captain', 'espn-copa-captain', 'pf-copa-captain'],
+    name: 'Three-Peat King',
+    era: '2016–2018',
+    fact: `Won three consecutive Champions League titles with Real Madrid and reached ${countUpTo('ballon', 2017)} Ballon d'Ors.`,
     tone: 'blau',
-    argentina: true,
   },
   {
     slot: 'era08',
-    name: 'Villain Messi',
-    sub: '¿Qué mirás, bobo?',
-    subLang: 'es',
-    era: 'World Cup 2022',
-    fact: `Said to Wout Weghorst after the quarter-final against the Netherlands. Argentina went on to win the World Cup.`,
-    sources: ['scroll-bobo', 'primerahora-bobo'],
+    name: 'Turin Centurion',
+    era: '2018–2021',
+    fact: '101 goals in 134 games for Juventus, back-to-back Serie A titles, and Capocannoniere in 2020–21.',
     tone: 'grana',
-    argentina: true,
   },
   {
     slot: 'era09',
-    name: 'Last Dance',
-    era: 'World Cup 2026',
-    fact: `Runner-up: Spain 1–0 Argentina after extra time in the final, 19 July 2026. ${silverBall ? 'Silver Ball, ' : ''}eight goals.`,
-    sources: ['espn-wc2026-final', 'fft-wc2026', 'si-wc2026-awards'],
+    name: 'All-Time Top Scorer',
+    era: '2021–2026',
+    fact: "Won the 2025–26 Saudi Pro League, reached 987 career goals, and retired from Portugal in Nov 2026 with 234 caps and 146 goals.",
+    sources: ['guinness-intl', 'espn-900'],
     tone: 'white',
-    argentina: true,
+    portugal: true,
   },
   {
     slot: 'era10',
-    name: 'Ankara Messi',
-    era: 'Fan meme · bonus',
-    fact: "Named after Joaquim Maria Puyal's call of the solo goal against Getafe, 18 April 2007.",
-    sources: ['kym-ankara', 'yahoo-ankara', 'sportsbrief-ankara'],
+    name: 'Siuuu!',
+    era: 'Signature celebration',
+    fact: 'The mid-air 180-degree spin and roar that became one of the most iconic celebrations in world sport.',
     tone: 'blau',
     playful: true,
   },

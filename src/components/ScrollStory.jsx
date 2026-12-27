@@ -13,10 +13,10 @@ gsap.registerPlugin(ScrollTrigger);
 // (Big Shoulders 900, uppercase, measured in the browser). The type size is min(84vw / em, 38svh),
 // so the longest line always fits inside the 8vw side padding at 390, 1280 and 1920.
 const CHAPTERS = [
-  { lines: ['FC', 'Barcelona'], em: 4.13, note: '17 seasons · 2004–2021', slot: 'barcelona', tint: 'from-blau/90 to-grana/85', color: 'text-blau' },
-  { lines: ['Paris', 'Saint-Germain'], em: 5.77, note: '2 seasons · 2021–2023', slot: 'paris', tint: 'from-grana/90 to-blau/85', color: 'text-grana' },
-  { lines: ['Inter', 'Miami CF'], em: 3.7, note: 'Since 2023', slot: 'miami', tint: 'from-blau/90 to-ink/80', color: 'text-ink' },
-  { lines: ["8× Ballon d'Or"], em: 5.73, note: '2009 – 2023', slot: 'ballondor', tint: 'from-grana/90 to-ink/80', color: 'text-grana' },
+  { lines: ['Manchester', 'United'], em: 4.8, note: 'Two spells · 2003–09, 2021–22', slot: 'united', tint: 'from-grana/90 to-ink/85', color: 'text-grana' },
+  { lines: ['Real', 'Madrid'], em: 3.8, note: '9 seasons · 2009–2018', slot: 'madrid', tint: 'from-blau/90 to-ink/85', color: 'text-blau' },
+  { lines: ['Juventus', 'Turin'], em: 4.1, note: '3 seasons · 2018–2021', slot: 'juventus', tint: 'from-ink/90 to-blau/80', color: 'text-ink' },
+  { lines: ["5× Ballon d'Or"], em: 5.73, note: '2008 – 2017', slot: 'ballondor', tint: 'from-grana/90 to-ink/80', color: 'text-grana' },
 ];
 
 /**

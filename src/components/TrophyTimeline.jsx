@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { teamTrophies, individualAwards, TEAM_TYPES, AWARD_TYPES, honoursNotShown } from '../data/messi';
+import { teamTrophies, individualAwards, TEAM_TYPES, AWARD_TYPES, honoursNotShown } from '../data/ronaldo';
 
 const TABS = [
   { id: 'team', label: 'Team trophies', items: teamTrophies, types: TEAM_TYPES },
@@ -13,17 +13,16 @@ const DOT = {
   cup: 'bg-fg',
   ucl: 'bg-accent',
   intlclub: 'bg-muted',
-  mls: 'bg-fg',
-  argentina: 'bg-blau-3',
+  arab: 'bg-fg',
+  portugal: 'bg-celeste',
   // awards
   ballon: 'bg-grana',
   fifa: 'bg-blau',
   goldenshoe: 'bg-accent',
-  pichichi: 'bg-accent-2',
-  laureus: 'bg-fg',
+  topscorer: 'bg-accent-2',
   uefa: 'bg-accent',
-  tournament: 'bg-blau-2',
-  iffhs: 'bg-muted',
+  uclscorer: 'bg-blau-2',
+  puskas: 'bg-muted',
 };
 
 export default function TrophyTimeline() {

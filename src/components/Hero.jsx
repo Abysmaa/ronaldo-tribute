@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import PitchPattern from './PitchPattern';
 import Ball3D from './Ball3D';
 import { prefersReducedMotion } from '../lib/motion';
-import { STATS_AS_OF } from '../data/messi';
+import { STATS_AS_OF } from '../data/ronaldo';
 import { photo, photoAvif, PHOTO_ALT } from '../data/photos';
 
 const HERO_PHOTO = photo('hero');
@@ -31,9 +31,9 @@ export default function Hero({ ready }) {
       // created after the pin get offset by the pin duration and would only run once the hero has
       // already scrolled away.)
       const tl = gsap.timeline({ defaults: { ease: 'none' } });
-      tl.to('.hero-messi', { scale: 1.1, xPercent: 4 }, 0)
-        .to('.hero-lionel', { xPercent: -15 }, 0)
-        .to('.hero-ten-wrap', { yPercent: -12, scale: 1.1 }, 0)
+      tl.to('.hero-ronaldo', { scale: 1.08, xPercent: 4 }, 0)
+        .to('.hero-cristiano', { xPercent: -15 }, 0)
+        .to('.hero-seven-wrap', { yPercent: -12, scale: 1.1 }, 0)
         .to('.hero-dim', { opacity: 0.85 }, 0)
         .to('.hero-pitch', { yPercent: 12 }, 0);
       if (HERO_PHOTO) tl.to('.hero-photo-wrap', { yPercent: -4, scale: 1.03 }, 0);
@@ -68,9 +68,9 @@ export default function Hero({ ready }) {
         style={{ clipPath: 'inset(0 0 0 0)' }}
       >
         {/* wrappers carry the scroll motion; the inner elements carry the entrance animation */}
-        <div className="hero-ten-wrap pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="hero-seven-wrap pointer-events-none absolute inset-0" aria-hidden="true">
           <span className="hero-ten display outline-white absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-[52vw] opacity-80 sm:text-[30vw] lg:text-[26rem]">
-            10
+            7
           </span>
         </div>
         {HERO_PHOTO ? (
@@ -85,7 +85,7 @@ export default function Hero({ ready }) {
                   fetchpriority="high"
                   width="1200"
                   height="1500"
-                  className="hero-photo hero-ball absolute bottom-0 left-1/2 h-auto max-h-[calc(100%-4.5rem)] w-auto max-w-full -translate-x-1/2 object-contain object-bottom"
+                  className="hero-photo hero-ball absolute inset-0 h-full w-full object-cover object-top opacity-90 mix-blend-lighten"
                 />
               </picture>
             </div>
@@ -100,17 +100,17 @@ export default function Hero({ ready }) {
         <h1 id="hero-title" className="display">
           <span className="block overflow-hidden">
             <span className="hero-line block">
-              <span className="hero-lionel block text-[18vw] text-blau sm:text-[min(9vw,8.5rem)]">Lionel</span>
+              <span className="hero-cristiano block text-[15vw] text-blau sm:text-[min(8vw,7.5rem)]">Cristiano</span>
             </span>
           </span>
           <span className="block overflow-hidden pb-2">
             <span className="hero-line block">
-              <span className="hero-messi block origin-left text-[30vw] text-grana sm:text-[min(16vw,15rem)]">Messi</span>
+              <span className="hero-ronaldo block origin-left text-[23vw] text-accent-2 sm:text-[min(13vw,12rem)]">Ronaldo</span>
             </span>
           </span>
         </h1>
         <p className="hero-meta mt-5 max-w-md text-base text-fg sm:text-lg">
-          Twenty-plus seasons of goals, trophies and moments, told with type, vectors and verified numbers.
+          Twenty-plus seasons of goals, silverware and aerial records, told with type, vectors and career telemetry.
         </p>
         <a href="#career" className="hero-meta mt-6 inline-flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-fg hover:text-cta">
           <span className="inline-block h-0.5 w-10 bg-cta" aria-hidden="true" /> Start the telemetry

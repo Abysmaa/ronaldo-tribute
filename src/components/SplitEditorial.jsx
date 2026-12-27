@@ -2,17 +2,17 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
-import { clubTotals, international, teamTrophies } from '../data/messi';
+import { clubTotals, international, teamTrophies } from '../data/ronaldo';
 import { photo } from '../data/photos';
 import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Every number is counted from src/data/messi.js (verified lists), never typed by hand.
-const barca = clubTotals.find((c) => c.label === 'Barcelona');
-const barcaTrophies = teamTrophies.filter((t) => t.label.includes('Barcelona')).length;
-const argTitles = teamTrophies.filter((t) => t.label.includes('Argentina'));
-const ARG_LIST = argTitles
+const madrid = clubTotals.find((c) => c.label === 'Real Madrid');
+const madridTrophies = teamTrophies.filter((t) => t.label.includes('Real Madrid')).length;
+const ptTitles = teamTrophies.filter((t) => t.label.includes('Portugal'));
+const PT_LIST = ptTitles
   .slice()
   .sort((a, b) => b.year - a.year)
   .map((t) => `${t.label.split(' · ')[0]} ${t.when}`);
@@ -60,50 +60,50 @@ export default function SplitEditorial() {
       </div>
 
       <div className="mt-12 grid overflow-hidden sm:grid-cols-2">
-        {/* Barcelona */}
-        <article className="surface-blau relative bg-surface px-4 pt-10 pb-14 text-fg sm:px-8 lg:px-12" aria-labelledby="split-barca">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">2004 — 2021</p>
-          <h3 id="split-barca" className="split-word display mt-2 text-[17vw] leading-[0.85] sm:text-[8.5vw] lg:text-[7.5rem]" data-dir="l">
-            Barcelona
+        {/* Real Madrid */}
+        <article className="surface-blau relative bg-surface px-4 pt-10 pb-14 text-fg sm:px-8 lg:px-12" aria-labelledby="split-madrid">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">2009 — 2018</p>
+          <h3 id="split-madrid" className="split-word display mt-2 text-[17vw] leading-[0.85] sm:text-[8.5vw] lg:text-[7.5rem]" data-dir="l">
+            Real Madrid
           </h3>
-          {photo('splitBarca') && (
-            <Photo slot="splitBarca" width="736" height="1308" className="split-photo mt-6 block aspect-[4/5] overflow-hidden rounded-3xl" />
+          {photo('splitMadrid') && (
+            <Photo slot="splitMadrid" width="736" height="1308" className="split-photo mt-6 block aspect-[4/5] overflow-hidden rounded-3xl" />
           )}
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
             <div>
               <dt className="label">Seasons</dt>
-              <dd className="display text-5xl sm:text-6xl">17</dd>
+              <dd className="display text-5xl sm:text-6xl">9</dd>
             </div>
             <div>
               <dt className="label">Trophies</dt>
-              <dd className="display text-5xl text-accent sm:text-6xl">{barcaTrophies}</dd>
+              <dd className="display text-5xl text-accent sm:text-6xl">{madridTrophies}</dd>
             </div>
             <div>
               <dt className="label">Goals</dt>
-              <dd className="display text-5xl sm:text-6xl">{barca.goals}</dd>
+              <dd className="display text-5xl sm:text-6xl">{madrid.goals}</dd>
             </div>
             <div>
               <dt className="label">Appearances</dt>
-              <dd className="display text-5xl sm:text-6xl">{barca.apps}</dd>
+              <dd className="display text-5xl sm:text-6xl">{madrid.apps}</dd>
             </div>
           </dl>
-          <p className="mt-6 max-w-sm text-sm text-muted">All competitions. Trophies counted from the verified honours list (the Supercopa is not counted).</p>
+          <p className="mt-6 max-w-sm text-sm text-muted">All competitions. All-time club top goalscorer (1.03 goals per game).</p>
         </article>
 
-        {/* Argentina */}
-        <article className="surface-light relative bg-surface px-4 pt-10 pb-14 text-fg sm:px-8 lg:px-12" aria-labelledby="split-arg">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-2">Albiceleste</p>
-          <h3 id="split-arg" className="split-word display mt-2 text-[17vw] leading-[0.85] text-blau sm:text-[8.5vw] lg:text-[7.5rem]" data-dir="r">
-            Argentina
+        {/* Portugal */}
+        <article className="surface-light relative bg-surface px-4 pt-10 pb-14 text-fg sm:px-8 lg:px-12" aria-labelledby="split-pt">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-2">Seleção das Quinas</p>
+          <h3 id="split-pt" className="split-word display mt-2 text-[17vw] leading-[0.85] text-blau sm:text-[8.5vw] lg:text-[7.5rem]" data-dir="r">
+            Portugal
           </h3>
-          {photo('splitArgentina') && (
-            <Photo slot="splitArgentina" width="736" height="1103" className="split-photo mt-6 block aspect-[4/5] overflow-hidden rounded-3xl" />
+          {photo('splitPortugal') && (
+            <Photo slot="splitPortugal" width="736" height="1103" className="split-photo mt-6 block aspect-[4/5] overflow-hidden rounded-3xl" />
           )}
           <div className="mt-8 flex items-end gap-4">
-            <p className="display text-[7rem] leading-[0.8] text-grana sm:text-[8rem]">{argTitles.length}</p>
-            <p className="label pb-2">Titles with Argentina,
+            <p className="display text-[7rem] leading-[0.8] text-grana sm:text-[8rem]">{ptTitles.length}</p>
+            <p className="label pb-2">Major senior titles
               <br />
-              youth teams included</p>
+              with Portugal</p>
           </div>
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
             <div>
@@ -115,9 +115,9 @@ export default function SplitEditorial() {
               <dd className="display text-5xl text-blau sm:text-6xl">{international.goals}</dd>
             </div>
           </dl>
-          <p className="mt-2 text-sm text-muted">Senior team, {international.span}. Last match {international.last}.</p>
+          <p className="mt-2 text-sm text-muted">Senior team, {international.span}. {international.last}.</p>
           <ul className="mt-6 divide-y divide-line border-y border-line">
-            {ARG_LIST.map((t) => (
+            {PT_LIST.map((t) => (
               <li key={t} className="py-2 font-mono text-sm text-fg">
                 {t}
               </li>

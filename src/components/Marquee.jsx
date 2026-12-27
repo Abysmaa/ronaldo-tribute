@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WORDS = ['Barcelona', 'Paris', 'Miami', 'Argentina', '10'];
+const WORDS = ['Sporting CP', 'Manchester', 'Madrid', 'Turin', 'Riyadh', 'Portugal', '7'];
 
 /**
  * Text-only marquee (no logos). Two copies loop with a CSS animation; scroll velocity adds a

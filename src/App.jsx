@@ -21,7 +21,7 @@ import { prefersReducedMotion } from './lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LOADER_KEY = 'messi-tribute:loaded';
+const LOADER_KEY = 'ronaldo-tribute:loaded';
 
 function shouldShowLoader() {
   try {

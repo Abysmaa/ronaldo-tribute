@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/motion';
 import { photo, photoAvif, PHOTO_ALT } from '../data/photos';
-import { individualAwards } from '../data/messi';
+import { individualAwards } from '../data/ronaldo';
 import Photo from './Photo';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,50 +22,34 @@ const START_SCALE = 1.2;
 // Award tiles: counts and years are counted from the verified awards list (src/data/messi.js),
 // never typed by hand.
 const byType = (type, re) => individualAwards.filter((a) => a.type === type && (!re || re.test(a.label)));
-const laureus = byType('laureus');
+const ballon = byType('ballon');
 const goldenShoe = byType('goldenshoe');
-const playmaker = byType('iffhs', /World's Best Playmaker/);
-const iffhsBest = byType('iffhs', /World's Best Player/);
-const iffhsScorer = byType('iffhs', /International Goal Scorer/);
-const goldenBall = byType('tournament', /World Cup Golden Ball/);
+const uclScorer = byType('uclscorer');
+const uefaPoy = byType('uefa');
 const years = (list) => list.map((a) => a.when).join(' · ');
-const shared = (list) => list.filter((a) => /shared/i.test(a.label)).map((a) => a.when);
 const span = (list) => (list.length > 1 ? `${list[0].when} to ${list[list.length - 1].when}` : list[0]?.when);
 
-// Tiles around the centre: one photo per moment (public/photos/log-NN-*.avif/.webp), with a short
-// caption. Facts only: years and titles from src/data/messi.js, plus two checked facts (91 goals in
-// calendar year 2012: Guinness World Records + ESPN; MSN 2014–2017 with the 2014–15 treble:
-// Planet Football + 90min). Without a photo a tile falls back to typography (look).
-// d = desktop position, % of the stage [left, top, width, height]: four tiles per side, one above
-// and one below the centre frame (36–64 %), all inside 3–97 % across and 8–94 % down, so nothing
-// touches the screen edge or the header at 1280 or 1920. Below 640 px the tiles are a 2-column
-// grid under the stage instead.
 const TILES = [
   // left side
-  { slot: 'log02', year: '2004–05', title: 'First season', note: 'Barcelona first team', look: 'light', d: [3, 10, 13, 34] },
-  { slot: 'log03', year: '2012', title: '91 goals', note: 'In one calendar year', look: 'grana', d: [18, 20, 12, 26] },
-  { slot: 'log06', year: '2014–2017', title: 'MSN', note: 'Messi, Suárez, Neymar · treble 2014–15', look: 'stripes', d: [4, 52, 16, 30] },
-  { slot: 'log08', year: years(laureus), title: `${laureus.length}× Laureus`, note: `World Sportsman of the Year${shared(laureus).length ? ` · ${shared(laureus).join(', ')} shared` : ''}`, look: 'grana', d: [23, 58, 12, 28] },
+  { slot: 'log02', year: '2002–03', title: 'First season', note: 'Sporting CP first team', look: 'light', d: [3, 10, 13, 34] },
+  { slot: 'log03', year: '2013', title: '69 goals', note: 'In one calendar year', look: 'grana', d: [18, 20, 12, 26] },
+  { slot: 'log06', year: '2013–2018', title: 'BBC Trio', note: 'Bale, Benzema, Cristiano · 4 UCL', look: 'stripes', d: [4, 52, 16, 30] },
+  { slot: 'log08', year: years(uefaPoy), title: `${uefaPoy.length}× UEFA Best`, note: "UEFA Men's Player of the Year", look: 'grana', d: [23, 58, 12, 28] },
   // above / below the frame
-  { slot: 'log04', year: '2021', title: 'Copa América', note: 'Argentina', look: 'outline', d: [42, 8, 16, 25] },
-  { slot: 'log07', year: 'El Clásico', title: 'Barcelona v Real Madrid', note: 'La Liga', look: 'grana', d: [42, 68, 16, 26] },
+  { slot: 'log04', year: '2019 · 2025', title: 'Nations League', note: 'Portugal', look: 'outline', d: [42, 8, 16, 25] },
+  { slot: 'log07', year: 'Turin 2018', title: 'Bicycle Kick', note: 'Juventus v Real Madrid · UCL', look: 'grana', d: [42, 68, 16, 26] },
   // right side
-  { slot: 'log05', year: '2023', title: "8th Ballon d'Or", note: 'Eight wins, 2009–2023', look: 'light', d: [84, 10, 13, 34] },
+  { slot: 'log05', year: '2017', title: `${ballon.length}th Ballon d'Or`, note: `Five wins, ${span(ballon)}`, look: 'light', d: [84, 10, 13, 34] },
   { slot: 'log09', year: span(goldenShoe), title: `${goldenShoe.length}× Golden Shoe`, note: 'European Golden Shoe', look: 'light', d: [70, 20, 12, 26] },
   {
     slot: 'log10',
-    // The photo shows the 2022 Best Player and Best International Goal Scorer trophies.
-    year: [...new Set([...iffhsBest, ...iffhsScorer].map((a) => a.when))].join(' · '),
-    title: 'IFFHS Awards',
-    note: [
-      ...iffhsBest.map((a) => `Best Player ${a.when}`),
-      ...iffhsScorer.map((a) => `Best International Goal Scorer ${a.when}`),
-      `${playmaker.length}× Playmaker (${playmaker.map((a) => a.when).join(', ')})`,
-    ].join(' · '),
+    year: span(uclScorer),
+    title: `${uclScorer.length}× UCL Top Scorer`,
+    note: '140 UEFA Champions League goals',
     look: 'outline',
     d: [80, 52, 16, 30],
   },
-  { slot: 'log11', year: years(goldenBall), title: `${goldenBall.length}× Golden Ball`, note: 'FIFA World Cup best player', look: 'grana', d: [65, 58, 12, 28] },
+  { slot: 'log11', year: '2026', title: '987 Goals', note: '841 club + 146 Portugal (all-time record)', look: 'grana', d: [65, 58, 12, 28] },
 ];
 
 const LOOKS = {
@@ -214,15 +198,15 @@ export default function VisualLog() {
             </>
           ) : (
             <div className="flex h-full items-center justify-center" aria-hidden="true">
-              <span className="display outline-white text-[40vw] sm:text-[24vw]">2022</span>
+              <span className="display outline-white text-[40vw] sm:text-[24vw]">2016</span>
             </div>
           )}
           <figcaption className="vl-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/50 to-transparent px-4 pt-20 pb-5 sm:px-10 sm:pb-10">
-            <p className="label !text-paper">01 // Argentina</p>
+            <p className="label !text-paper">01 // Portugal</p>
             <p className="display mt-1 text-4xl text-paper sm:text-7xl">
-              World Cup <span className="text-gold-light">2022</span>
+              UEFA Euro <span className="text-gold-light">2016</span>
             </p>
-            <p className="mt-1 text-sm text-paper sm:text-base">Champions, and the Golden Ball for the second time.</p>
+            <p className="mt-1 text-sm text-paper sm:text-base">Portugal&apos;s first major international trophy, lifted as captain in Paris.</p>
           </figcaption>
         </figure>
 

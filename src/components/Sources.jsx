@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/messi';
+import { SOURCES, STATS_AS_OF, CHECKED_ON } from '../data/ronaldo';
 
 const domain = (url) => new URL(url).hostname.replace(/^www\./, '');
 // "Publisher: Title (date)" -> the part after the publisher (the domain already names the site)
